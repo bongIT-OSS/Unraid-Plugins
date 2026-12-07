@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>Unraid plugins by Markus Bong.
+
+**Ginkgo** by Markus Bong – a calm light and dark theme for the Unraid webGUI in the bongIT house style (petrol, paper, red).</Profile>
+  <Icon>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/icon.png</Icon>
+  <WebPage>https://github.com/bongIT-OSS/Unraid-Plugins</WebPage>
+  <Forum>https://forums.unraid.net/topic/201509-plugin-ginkgo-calm-light-dark-theme-for-the-unraid-webgui/</Forum>
+</CommunityApplications>
