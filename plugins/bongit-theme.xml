@@ -16,6 +16,8 @@ Requires Unraid 7.4.1 or newer.</Overview>
   <Category>Tools:Utilities</Category>
   <Screenshot>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/screenshots/ginkgo-dashboard-hell.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/screenshots/ginkgo-dashboard-dunkel.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/screenshots/slate-dashboard-hell.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/screenshots/slate-dashboard-dunkel.png</Screenshot>
   <Icon>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/icon.png</Icon>
   <License>MIT</License>
 </Plugin>
