@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "bongit-theme">
 <!ENTITY author    "bongIT – Markus Bong">
-<!ENTITY version   "2027.01.02.1204">
+<!ENTITY version   "2027.01.02.1213">
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/bongit-theme">
 ]>
 <PLUGIN name="&name;"
@@ -14,6 +14,9 @@
         support="https://forums.unraid.net/topic/201509-plugin-ginkgo-calm-light-dark-theme-for-the-unraid-webgui/"
         min="7.4.1">
 <CHANGES>
+### 2027.01.02.1213
+- Main page: the text inside the used/free bars is now really readable (the webGUI gradient still covered the softer bar color).
+
 ### 2027.01.02.1204
 - New football fan styles, light and dark: Fohlen (black, white, green), Knappen (royal blue, white) and Adler (black, red, white). Original artwork, unofficial, not affiliated with any club.
 - Main page: text inside the used/free bars is readable in all styles.
@@ -103,7 +106,7 @@ exit 0
 
 <FILE Name="&emhttp;/styles/bongit-theme.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204 :: Unraid im bongIT-Hausstil, hell und dunkel.
+/* Ginkgo by bongIT 2027.01.02.1213 :: Unraid im bongIT-Hausstil, hell und dunkel.
  * (c) 2026 bongIT – Markus Bong, MIT-Lizenz.  Quelle: src/css/ (zusammengefügt von build.py). */
 
 /* ==== 00-farben.css ==== */
@@ -192,9 +195,9 @@ html.bongit-dunkel {
     --bongit-kopf-grund: #0f2a31;
     --bongit-kopf-text: #f2ebdd;
     --bongit-kopf-text-leise: #b8c4c6;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-papier.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-dunkel.svg?v=2027.01.02.1204");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-dunkel.svg?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-papier.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-dunkel.svg?v=2027.01.02.1213");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-dunkel.svg?v=2027.01.02.1213");
     --bongit-menue: #0f2a31;
     --bongit-banner-bild: var(--bongit-banner-dunkel);
     --bongit-banner-hoehe: var(--bongit-banner-dunkel-hoehe, 90px);
@@ -253,9 +256,9 @@ html.bongit-hell {
     --bongit-kopf-grund: #ebe3d1;
     --bongit-kopf-text: #1a3a43;
     --bongit-kopf-text-leise: #4f666d;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-petrol.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-hell.svg?v=2027.01.02.1204");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-hell.svg?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-petrol.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-hell.svg?v=2027.01.02.1213");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-hell.svg?v=2027.01.02.1213");
     --bongit-menue: #1a3a43;
     --bongit-banner-bild: var(--bongit-banner-hell);
     --bongit-banner-hoehe: var(--bongit-banner-hell-hoehe, 90px);
@@ -811,7 +814,7 @@ html.bongit #footer {
 html.bongit #footer a { color: var(--bongit-link); }
 html.bongit #footer a:hover { color: var(--bongit-text); }
 html.bongit #copyright::before {
-    content: "Ginkgo by bongIT 2027.01.02.1204";
+    content: "Ginkgo by bongIT 2027.01.02.1213";
     margin-right: 14px;
     color: var(--bongit-text-leise);
     white-space: nowrap;
@@ -1066,11 +1069,13 @@ html.bongit .usage-disk > span.redbar { background-color: var(--bongit-rot); }
 html.bongit .usage-disk > span:first-child.greenbar,
 html.bongit .usage-disk > span.greenbar { background-color: var(--bongit-gruen); }
 /* Balken mit Schrift darin (Start: Benutzt/Frei): Farbe abgeschwächt, sonst ist die Schrift auf
-   der vollen Farbe in hell und dunkel schlecht lesbar */
-html.bongit .usage-disk:not(.sys, .mm) > span:first-child { background-color: color-mix(in srgb, var(--bongit-akzent) 42%, var(--bongit-erhoben)); }
-html.bongit .usage-disk:not(.sys, .mm) > span.greenbar { background-color: color-mix(in srgb, var(--bongit-gruen) 42%, var(--bongit-erhoben)); }
-html.bongit .usage-disk:not(.sys, .mm) > span.orangebar { background-color: color-mix(in srgb, var(--bongit-orange) 42%, var(--bongit-erhoben)); }
-html.bongit .usage-disk:not(.sys, .mm) > span.redbar { background-color: color-mix(in srgb, var(--bongit-rot) 42%, var(--bongit-erhoben)); }
+   der vollen Farbe in hell und dunkel schlecht lesbar.  Unraids Farbverlauf (background-image
+   von .greenbar usw.) läge sonst darüber. */
+html.bongit .usage-disk:not(.sys, .mm) > span:first-child { background-image: none; }
+html.bongit .usage-disk:not(.sys, .mm) > span:first-child { background-color: color-mix(in srgb, var(--bongit-akzent) 36%, var(--bongit-erhoben)); }
+html.bongit .usage-disk:not(.sys, .mm) > span.greenbar { background-color: color-mix(in srgb, var(--bongit-gruen) 36%, var(--bongit-erhoben)); }
+html.bongit .usage-disk:not(.sys, .mm) > span.orangebar { background-color: color-mix(in srgb, var(--bongit-orange) 36%, var(--bongit-erhoben)); }
+html.bongit .usage-disk:not(.sys, .mm) > span.redbar { background-color: color-mix(in srgb, var(--bongit-rot) 36%, var(--bongit-erhoben)); }
 html.bongit .usage-disk > span + span {
     color: var(--bongit-text);
 }
@@ -1550,8 +1555,8 @@ html.bongit.bongit-hell i.PanelIcon {
 html.bongit img.PanelImg[src*="/bongit-theme/images/bongit-theme.png"] {
     object-position: -9999px 0;
     background-color: var(--bongit-akzent-hell);
-    -webkit-mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2027.01.02.1204") center / contain no-repeat;
-    mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2027.01.02.1204") center / contain no-repeat;
+    -webkit-mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2027.01.02.1213") center / contain no-repeat;
+    mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2027.01.02.1213") center / contain no-repeat;
 }
 html.bongit.bongit-hell img.PanelImg[src*="/bongit-theme/images/bongit-theme.png"] {
     background-color: var(--bongit-akzent);
@@ -2136,7 +2141,7 @@ html.bongit.bongit-schiefer.bongit-dunkel {
     --bongit-kopf-grund: #1b1f25;
     --bongit-kopf-text: #e6e9ed;
     --bongit-kopf-text-leise: #a9b3be;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-schiefer-dunkel.png?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-schiefer-dunkel.png?v=2027.01.02.1213");
     --bongit-menue: #37424f;
 
     --bongit-hsl-grund: 214 16% 8%;
@@ -2190,7 +2195,7 @@ html.bongit.bongit-schiefer.bongit-hell {
     --bongit-kopf-grund: #ffffff;
     --bongit-kopf-text: #1f262e;
     --bongit-kopf-text-leise: #55606c;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-schiefer-hell.png?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-schiefer-hell.png?v=2027.01.02.1213");
     --bongit-menue: #262d36;
 
     --bongit-hsl-grund: 214 16% 92%;
@@ -2310,10 +2315,10 @@ html.bongit.bongit-fohlen.bongit-dunkel {
     --bongit-kopf-grund: #0a0b0a;
     --bongit-kopf-text: #ffffff;
     --bongit-kopf-text-leise: #b6bbb2;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-fohlen-dunkel.png?v=2027.01.02.1204");
-    --bongit-emblem: url("/plugins/bongit-theme/images/fohlen-dunkel.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/rauten-kopf-dunkel.svg?v=2027.01.02.1204");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/rauten-seite-dunkel.svg?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-fohlen-dunkel.png?v=2027.01.02.1213");
+    --bongit-emblem: url("/plugins/bongit-theme/images/fohlen-dunkel.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/rauten-kopf-dunkel.svg?v=2027.01.02.1213");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/rauten-seite-dunkel.svg?v=2027.01.02.1213");
     --bongit-menue: #2b2e2a;
     --bongit-hsl-grund: 120 4% 5%;
     --bongit-hsl-flaeche: 120 3% 12%;
@@ -2362,10 +2367,10 @@ html.bongit.bongit-fohlen.bongit-hell {
     --bongit-kopf-grund: #ffffff;
     --bongit-kopf-text: #171917;
     --bongit-kopf-text-leise: #52584e;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-fohlen-hell.png?v=2027.01.02.1204");
-    --bongit-emblem: url("/plugins/bongit-theme/images/fohlen-hell.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/rauten-kopf-hell.svg?v=2027.01.02.1204");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/rauten-seite-hell.svg?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-fohlen-hell.png?v=2027.01.02.1213");
+    --bongit-emblem: url("/plugins/bongit-theme/images/fohlen-hell.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/rauten-kopf-hell.svg?v=2027.01.02.1213");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/rauten-seite-hell.svg?v=2027.01.02.1213");
     --bongit-menue: #121412;
     --bongit-hsl-grund: 90 11% 93%;
     --bongit-hsl-flaeche: 0 0% 100%;
@@ -2452,10 +2457,10 @@ html.bongit.bongit-adler.bongit-dunkel {
     --bongit-kopf-grund: #0c0c0c;
     --bongit-kopf-text: #ffffff;
     --bongit-kopf-text-leise: #b9b9b9;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-adler-dunkel.png?v=2027.01.02.1204");
-    --bongit-emblem: url("/plugins/bongit-theme/images/adler-dunkel.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/schwingen-kopf-dunkel.svg?v=2027.01.02.1204");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/schwingen-seite-dunkel.svg?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-adler-dunkel.png?v=2027.01.02.1213");
+    --bongit-emblem: url("/plugins/bongit-theme/images/adler-dunkel.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/schwingen-kopf-dunkel.svg?v=2027.01.02.1213");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/schwingen-seite-dunkel.svg?v=2027.01.02.1213");
     --bongit-fan-band: #e30615;
     --bongit-menue: #2b2b2b;
     --bongit-hsl-grund: 0 0% 5%;
@@ -2508,10 +2513,10 @@ html.bongit.bongit-adler.bongit-hell {
     --bongit-kopf-grund: #cc0412;
     --bongit-kopf-text: #ffffff;
     --bongit-kopf-text-leise: #ffe9ea;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-adler-hell.png?v=2027.01.02.1204");
-    --bongit-emblem: url("/plugins/bongit-theme/images/adler-hell.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/schwingen-kopf-hell.svg?v=2027.01.02.1204");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/schwingen-seite-hell.svg?v=2027.01.02.1204");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-adler-hell.png?v=2027.01.02.1213");
+    --bongit-emblem: url("/plugins/bongit-theme/images/adler-hell.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/schwingen-kopf-hell.svg?v=2027.01.02.1213");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/schwingen-seite-hell.svg?v=2027.01.02.1213");
     --bongit-fan-band: #141414;
     --bongit-menue: #141414;
     --bongit-hsl-grund: 0 0% 93%;
@@ -2560,9 +2565,9 @@ html.bongit.bongit-knappen {
     --bongit-fan-band: #ffffff;
     --bongit-fan-muster: 288px 192px;
     --bongit-fan-versatz: 0 0;
-    --bongit-emblem: url("/plugins/bongit-theme/images/knappen.png?v=2027.01.02.1204");
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-knappen.png?v=2027.01.02.1204");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/fachwerk-kopf.svg?v=2027.01.02.1204");
+    --bongit-emblem: url("/plugins/bongit-theme/images/knappen.png?v=2027.01.02.1213");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-knappen.png?v=2027.01.02.1213");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/fachwerk-kopf.svg?v=2027.01.02.1213");
     --bongit-kopf-text: #ffffff;
     --bongit-kopf-text-leise: #d5e4f5;
 }
@@ -2604,7 +2609,7 @@ html.bongit.bongit-knappen.bongit-dunkel {
     --bongit-spur-innen: rgb(230 240 252 / 0.16);
     --bongit-kopf-grund: #003a7a;
     --bongit-menue: #0f2c50;
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/fachwerk-seite-dunkel.svg?v=2027.01.02.1204");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/fachwerk-seite-dunkel.svg?v=2027.01.02.1213");
 
     --bongit-hsl-grund: 218 63% 8%;
     --bongit-hsl-flaeche: 215 54% 15%;
@@ -2655,7 +2660,7 @@ html.bongit.bongit-knappen.bongit-hell {
     --bongit-spur-innen: rgb(0 52 110 / 0.16);
     --bongit-kopf-grund: #004b9c;
     --bongit-menue: #00346e;
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/fachwerk-seite-hell.svg?v=2027.01.02.1204");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/fachwerk-seite-hell.svg?v=2027.01.02.1213");
 
     --bongit-hsl-grund: 214 47% 93%;
     --bongit-hsl-flaeche: 0 0% 100%;
@@ -2704,11 +2709,11 @@ html.bongit:is(.bongit-fohlen, .bongit-knappen, .bongit-adler):not(.bongit-banne
     }
 }
 ]]></INLINE>
-<SHA256>0f53396ec073f7bb366300488ea83b74a0ca7d7e6d0b2e7a4f7bb85fa2726cd0</SHA256>
+<SHA256>395ba9835f45e6b0ae9f45d8a7182e70f787450f21ab82e9c531232458aeb42f</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/login.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204: Login-Seite (c) 2026 bongIT – Markus Bong, MIT-Lizenz.
+/* Ginkgo by bongIT 2027.01.02.1213: Login-Seite (c) 2026 bongIT – Markus Bong, MIT-Lizenz.
  *
  * Steht am Ende von default-cases.css, das Unraid auf jeder Seite lädt – deshalb gilt alles
  * nur für Elemente der Login-Seite (#login).  Hell oder dunkel nach der Systemeinstellung des
@@ -2818,11 +2823,11 @@ section#login .error {
     color: var(--bl-rot) !important;
 }
 ]]></INLINE>
-<SHA256>ea75d73545bca4b43daf72765e0e467dbbbef7ff765854b487b0bf1136812a0a</SHA256>
+<SHA256>ddf1c472186a3c69a19bf89a4703a676ac470864ff38975e51f13d1e47d213a0</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/login-schiefer.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204: Login-Seite im Stil Schiefer.  Hängt einbinden.sh hinter login.css an,
+/* Ginkgo by bongIT 2027.01.02.1213: Login-Seite im Stil Schiefer.  Hängt einbinden.sh hinter login.css an,
  * wenn der Stil gewählt ist; überschreibt nur Farben und Bildmarke. */
 body:has(> section#login) {
     --bl-grund: #e6e9ed;
@@ -2866,11 +2871,11 @@ section#login :is(.button, button, a) {
     letter-spacing: 0.01em !important;
 }
 ]]></INLINE>
-<SHA256>f05dd0b0308bb11265eb743647a5de557bd63244c430ad2960c93b3eec15c89e</SHA256>
+<SHA256>896955cc6a838fa5c4a8b92dccf91fd7d327d301e99098968b7912e6e423fb51</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/login-fohlen.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204: Login-Seite im Stil Fohlen.  Hängt einbinden.sh hinter login.css an,
+/* Ginkgo by bongIT 2027.01.02.1213: Login-Seite im Stil Fohlen.  Hängt einbinden.sh hinter login.css an,
  * wenn der Stil gewählt ist; überschreibt nur Farben und Bildmarke. */
 body:has(> section#login) {
     --bl-grund: #eceeea;
@@ -2919,11 +2924,11 @@ section#login :is(.button, button, a) {
     letter-spacing: 0.01em !important;
 }
 ]]></INLINE>
-<SHA256>07efd2e649341b8d1bab6d3c970859e08fe27e7ca18ca70c6afbcacb1cd33ace</SHA256>
+<SHA256>9916d6ed6a96de576188ab8c7c1e55fee82aeadbef74e68c87623b41503988e9</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/login-knappen.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204: Login-Seite im Stil Knappen.  Hängt einbinden.sh hinter login.css an,
+/* Ginkgo by bongIT 2027.01.02.1213: Login-Seite im Stil Knappen.  Hängt einbinden.sh hinter login.css an,
  * wenn der Stil gewählt ist; überschreibt nur Farben und Bildmarke. */
 body:has(> section#login) {
     --bl-grund: #e6edf6;
@@ -2973,11 +2978,11 @@ section#login :is(.button, button, a) {
     letter-spacing: 0.01em !important;
 }
 ]]></INLINE>
-<SHA256>7a3a08de672925b26fbded9d2e38bda28f687506593c48641cf63395fd4de4c5</SHA256>
+<SHA256>ee04b1ee7afba9e368e2e285ffe516ed5584e41cff894a861fe8d010f19f329f</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/login-adler.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204: Login-Seite im Stil Adler.  Hängt einbinden.sh hinter login.css an,
+/* Ginkgo by bongIT 2027.01.02.1213: Login-Seite im Stil Adler.  Hängt einbinden.sh hinter login.css an,
  * wenn der Stil gewählt ist; überschreibt nur Farben und Bildmarke. */
 body:has(> section#login) {
     --bl-grund: #ececec;
@@ -3026,11 +3031,11 @@ section#login :is(.button, button, a) {
     letter-spacing: 0.01em !important;
 }
 ]]></INLINE>
-<SHA256>7f084d387cc40c01413c849310d6d9f2997e7d2633d8430d4adb0471fc5a43eb</SHA256>
+<SHA256>2df14c5d481bbddac2133dfa45d093489e7c674da705bf94cd833c7efd5b6a92</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/protokoll.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2027.01.02.1204: Protokollfenster (logging.htm) (c) 2026 bongIT – Markus Bong, MIT.
+/* Ginkgo by bongIT 2027.01.02.1213: Protokollfenster (logging.htm) (c) 2026 bongIT – Markus Bong, MIT.
  * Fassung über die Klasse am <html> (setzt der Block in logging.htm, siehe einbinden.sh). */
 html.bongit {
     --bp-grund: #fbf8f2;
@@ -3137,7 +3142,7 @@ html.bongit.bongit-adler.bongit-dunkel {
 }
 html.bongit.bongit-adler.bongit-dunkel span.system { color: #dcdcdc; background-color: rgb(255 255 255 / 0.12); }
 ]]></INLINE>
-<SHA256>27f8492cd79c13f120f2bbd516a719578222b54051affff4a6322c3782925d58</SHA256>
+<SHA256>18facab5f2d61c0e55d969ec30e4d28872fdd6bcc1d915dd941df27e98d2910e</SHA256>
 </FILE>
 <FILE Name="&emhttp;/BongitTheme.page">
 <INLINE><![CDATA[
@@ -3949,9 +3954,9 @@ Settings: Settings → Ginkgo.  Light/dark/automatic: button at the top right of
 </FILE>
 <FILE Name="&emhttp;/VERSION">
 <INLINE><![CDATA[
-2027.01.02.1204
+2027.01.02.1213
 ]]></INLINE>
-<SHA256>96d85ac84ac35c427eb4ce0563e7d507c09e15cc0b9f4166070d8caa8de0696d</SHA256>
+<SHA256>2e9d25452e03048d3208a87289438b2bb54a4b402115daeff6a9135f2392f3a7</SHA256>
 </FILE>
 <FILE Name="&emhttp;/images/adler-dunkel.png" Type="base64">
 <INLINE>iVBORw0KGgoAAAANSUhEUgAAAw4AAAEOCAMAAAAXA7BWAAAAwFBMVEUAAADjBhX////jBhX////jBhX////////jBhXjBhX////j
@@ -6053,7 +6058,7 @@ bash /usr/local/emhttp/plugins/bongit-theme/scripts/einbinden.sh >/dev/null
 echo ""
 echo "----------------------------------------------------------------"
 DE=; grep -qs '^locale="de' /boot/config/plugins/dynamix/dynamix.cfg && DE=1
-[ "$DE" ] && echo " Ginkgo by bongIT 2027.01.02.1204 ist installiert." || echo " Ginkgo by bongIT 2027.01.02.1204 is installed."
+[ "$DE" ] && echo " Ginkgo by bongIT 2027.01.02.1213 ist installiert." || echo " Ginkgo by bongIT 2027.01.02.1213 is installed."
 if [ -f /boot/config/plugins/bongit-theme/DISABLED ]; then
   [ "$DE" ] && echo " Notschalter: /boot/config/plugins/bongit-theme/DISABLED liegt vor, das Theme bleibt aus." \
     || echo " Emergency switch: /boot/config/plugins/bongit-theme/DISABLED exists, the theme stays off."
