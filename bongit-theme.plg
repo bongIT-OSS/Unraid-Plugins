@@ -2,7 +2,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "bongit-theme">
 <!ENTITY author    "bongIT – Markus Bong">
-<!ENTITY version   "2026.12.07.0945">
+<!ENTITY version   "2027.01.02.1057">
 <!ENTITY emhttp    "/usr/local/emhttp/plugins/bongit-theme">
 ]>
 <PLUGIN name="&name;"
@@ -14,6 +14,12 @@
         support="https://forums.unraid.net/topic/201509-plugin-ginkgo-calm-light-dark-theme-for-the-unraid-webgui/"
         min="7.4.1">
 <CHANGES>
+### 2027.01.02.1057
+- New second style: Slate (grey and blue, no circuit-board pattern), light and dark. Choose it under Settings - Ginkgo; the Ginkgo style stays the default.
+- Fixed in both styles: time zone field, multi-select fields, schedule list in User Scripts, exit node selection on the Tailscale page, login lines in the dark system log.
+- Settings page, toolbar button and messages are now in English; German is used when the webGUI is set to German.
+- The emergency switch also works as ?bongit=off.
+
 ### 2026.12.07.0945
 - Change log shortened and in English.
 
@@ -90,7 +96,7 @@ exit 0
 
 <FILE Name="&emhttp;/styles/bongit-theme.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2026.12.07.0945 :: Unraid im bongIT-Hausstil, hell und dunkel.
+/* Ginkgo by bongIT 2027.01.02.1057 :: Unraid im bongIT-Hausstil, hell und dunkel.
  * (c) 2026 bongIT – Markus Bong, MIT-Lizenz.  Quelle: src/css/ (zusammengefügt von build.py). */
 
 /* ==== 00-farben.css ==== */
@@ -108,6 +114,9 @@ html.bongit {
     --bongit-radius: 6px;
     --bongit-schrift: clear-sans, "Segoe UI", system-ui, sans-serif;
     --bongit-uebergang: 120ms ease;
+    --bongit-menue-text: #f2ebdd;     /* Schrift auf Menüleiste, Avatar, Dialogtitel */
+    --bongit-strich: var(--bongit-rot);   /* Strich unter aktivem Menüpunkt und Reiter */
+    --bongit-schleier: 6 16 19;       /* Abdunklung hinter Dialogen (R G B) */
 
     /* Unraids Grautreppe, die beide Unraid-Fassungen spiegelbildlich benutzen: von Papier (100)
        bis tiefes Petrol (900).  Was Unraid oder Plugins direkt mit --gray-… färben, passt so
@@ -176,9 +185,9 @@ html.bongit-dunkel {
     --bongit-kopf-grund: #0f2a31;
     --bongit-kopf-text: #f2ebdd;
     --bongit-kopf-text-leise: #b8c4c6;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-papier.png?v=2026.12.07.0945");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-dunkel.svg?v=2026.12.07.0945");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-dunkel.svg?v=2026.12.07.0945");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-papier.png?v=2027.01.02.1057");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-dunkel.svg?v=2027.01.02.1057");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-dunkel.svg?v=2027.01.02.1057");
     --bongit-menue: #0f2a31;
     --bongit-banner-bild: var(--bongit-banner-dunkel);
     --bongit-banner-hoehe: var(--bongit-banner-dunkel-hoehe, 90px);
@@ -237,9 +246,9 @@ html.bongit-hell {
     --bongit-kopf-grund: #ebe3d1;
     --bongit-kopf-text: #1a3a43;
     --bongit-kopf-text-leise: #4f666d;
-    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-petrol.png?v=2026.12.07.0945");
-    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-hell.svg?v=2026.12.07.0945");
-    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-hell.svg?v=2026.12.07.0945");
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-petrol.png?v=2027.01.02.1057");
+    --bongit-kopf-muster: url("/plugins/bongit-theme/images/platine-hell.svg?v=2027.01.02.1057");
+    --bongit-seiten-muster: url("/plugins/bongit-theme/images/flaeche-hell.svg?v=2027.01.02.1057");
     --bongit-menue: #1a3a43;
     --bongit-banner-bild: var(--bongit-banner-hell);
     --bongit-banner-hoehe: var(--bongit-banner-hell-hoehe, 90px);
@@ -633,7 +642,7 @@ html.bongit #header [id^="reka-menu-trigger"] {
 html.bongit #header figure.rounded-full {
     background-image: none !important;
     background-color: var(--bongit-akzent) !important;
-    color: #f2ebdd;
+    color: var(--bongit-menue-text);
 }
 
 /* ---- Hauptmenü ------------------------------------------------------------------- */
@@ -644,7 +653,7 @@ html.bongit #menu .nav-tile {
 html.bongit #menu .nav-item a,
 html.bongit #menu .nav-item a b,
 html.bongit #menu .nav-item a i {
-    color: #f2ebdd;
+    color: var(--bongit-menue-text);
 }
 html.bongit #menu .nav-item a {
     transition: color var(--bongit-uebergang), background-color var(--bongit-uebergang);
@@ -662,7 +671,7 @@ html.bongit #menu .nav-item:focus-within::after {
     background-color: var(--bongit-akzent-hell);
 }
 html.bongit #menu .nav-item.active::after {
-    background-color: var(--bongit-rot);
+    background-color: var(--bongit-strich);
 }
 html.bongit #menu .nav-item.util a {
     opacity: 0.85;
@@ -752,7 +761,7 @@ html.bongit .tabs button[role="tab"]:hover {
 html.bongit .tabs button[role="tab"][aria-selected="true"] {
     color: var(--bongit-text) !important;
     font-weight: 600;
-    box-shadow: inset 0 -3px 0 var(--bongit-rot) !important;
+    box-shadow: inset 0 -3px 0 var(--bongit-strich) !important;
 }
 html.bongit .tabs button[role="tab"] i.fa,
 html.bongit .tabs button[role="tab"] [class^="icon-"] {
@@ -795,7 +804,7 @@ html.bongit #footer {
 html.bongit #footer a { color: var(--bongit-link); }
 html.bongit #footer a:hover { color: var(--bongit-text); }
 html.bongit #copyright::before {
-    content: "Ginkgo by bongIT 2026.12.07.0945";
+    content: "Ginkgo by bongIT 2027.01.02.1057";
     margin-right: 14px;
     color: var(--bongit-text-leise);
     white-space: nowrap;
@@ -973,8 +982,8 @@ html.bongit .switch-button-button {
     box-shadow: var(--bongit-schatten) !important;
 }
 html.bongit .switch-button-background.checked .switch-button-button {
-    background: #f2ebdd !important;
-    border-color: #f2ebdd !important;
+    background: var(--bongit-menue-text) !important;
+    border-color: var(--bongit-menue-text) !important;
 }
 html.bongit .switch-button-label { color: var(--bongit-text-leise); }
 html.bongit .switch-button-label.on { color: var(--bongit-text); }
@@ -1277,7 +1286,7 @@ html.bongit i.orb.grey-orb { color: var(--bongit-text-schwach); }
 
 /* ---- SweetAlert ----------------------------------------------------------------- */
 html.bongit .sweet-overlay {
-    background-color: rgb(6 16 19 / 0.55);
+    background-color: rgb(var(--bongit-schleier) / 0.55);
 }
 html.bongit .sweet-alert {
     background-color: var(--bongit-flaeche);
@@ -1370,14 +1379,14 @@ html.bongit .sweet-alert.nchan .nchan-resize::before {
 }
 
 /* ---- Shadowbox (Protokoll, Terminal, Bilder) ------------------------------------ */
-html.bongit #sb-overlay { background-color: rgb(6 16 19 / 0.6) !important; }
+html.bongit #sb-overlay { background-color: rgb(var(--bongit-schleier) / 0.6) !important; }
 html.bongit #sb-wrapper-inner {
     border: 1px solid var(--bongit-linie);
     border-radius: var(--bongit-radius);
     overflow: hidden;
 }
 html.bongit #sb-title-inner {
-    color: #f2ebdd;
+    color: var(--bongit-menue-text);
 }
 
 /* ---- jQuery-UI-Dialoge ---------------------------------------------------------- */
@@ -1395,7 +1404,7 @@ html.bongit .ui-dialog .ui-dialog-titlebar {
     border-radius: 4px;
 }
 html.bongit .ui-widget-overlay {
-    background: rgb(6 16 19 / 0.55);
+    background: rgb(var(--bongit-schleier) / 0.55);
     opacity: 1;
 }
 
@@ -1528,8 +1537,8 @@ html.bongit.bongit-hell i.PanelIcon {
 html.bongit img.PanelImg[src*="/bongit-theme/images/bongit-theme.png"] {
     object-position: -9999px 0;
     background-color: var(--bongit-akzent-hell);
-    -webkit-mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2026.12.07.0945") center / contain no-repeat;
-    mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2026.12.07.0945") center / contain no-repeat;
+    -webkit-mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2027.01.02.1057") center / contain no-repeat;
+    mask: url("/plugins/bongit-theme/images/bildmarke.png?v=2027.01.02.1057") center / contain no-repeat;
 }
 html.bongit.bongit-hell img.PanelImg[src*="/bongit-theme/images/bongit-theme.png"] {
     background-color: var(--bongit-akzent);
@@ -1929,6 +1938,58 @@ html.bongit .CodeMirror {
     border-radius: var(--bongit-radius);
 }
 
+/* Systemprotokoll dunkel: Anmeldezeilen waren zu dunkel (gleiche Farbe wie im Protokollfenster) */
+html.bongit.bongit-dunkel span.login { color: #ffb38a; }
+
+/* ---- User Scripts: Zeitplan-Auswahl nicht abschneiden, Skriptnamen hell lesbar ------ */
+html.bongit select.schedule {
+    width: auto !important;
+    min-width: max-content;
+}
+html.bongit.bongit-hell b > span[style*="ff8c2f" i] {
+    color: #8a5808 !important;
+}
+
+/* ---- Zeitzone (Datum und Uhrzeit): Knopf liegt leer über dem Pfeil des Feldes -------- */
+html.bongit .searchable-select button[type="button"],
+html.bongit .searchable-select button[type="button"]:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* ---- Tailscale: Auswahl ragte aus der Zelle, daneben stand ein loses „…“ ------------- */
+html.bongit td > .select2-container {
+    max-width: 100%;
+    margin-right: 0 !important;
+}
+html.bongit td:has(> .select2-container) { text-overflow: clip; }
+
+/* ---- Mehrfachauswahl: ein Feld über die ganze Breite statt Kasten auf einer Linie ----- */
+html.bongit .ui-dropdownchecklist-selector-wrapper {
+    box-sizing: border-box;
+    height: 29px;
+    background:
+        linear-gradient(45deg, transparent 50%, var(--bongit-text) 50%) calc(100% - 15px) 50% / 5px 5px no-repeat,
+        linear-gradient(135deg, var(--bongit-text) 50%, transparent 50%) calc(100% - 10px) 50% / 5px 5px no-repeat,
+        var(--bongit-feld) !important;
+    border: 1px solid var(--bongit-linie-stark) !important;
+    border-radius: var(--bongit-radius);
+}
+html.bongit .ui-dropdownchecklist-selector-wrapper .ui-dropdownchecklist-selector {
+    height: 27px;
+    line-height: 27px;
+    padding-left: 2px;
+    vertical-align: top;
+    background: transparent !important;
+    border: 0 !important;
+}
+html.bongit .ui-dropdownchecklist-selector-wrapper .ui-dropdownchecklist-text {
+    height: 27px;
+    line-height: 27px;
+}
+html.bongit .ui-dropdownchecklist-selector-wrapper:has(> .ui-state-disabled) { opacity: 0.5; }
+html.bongit .ui-dropdownchecklist-selector-wrapper > .ui-state-disabled { opacity: 1; }
+
 
 /* ==== 90-schmal.css ==== */
 /* Schmale Fenster (halber Bildschirm, Tablet, Handy). */
@@ -1995,12 +2056,188 @@ html.bongit #footer .footer-right {
         padding: 8px 16px;
     }
 }
+
+
+/* ==== 95-schiefer.css ==== */
+/* Zweiter Stil "Schiefer" (Einstellungsseite: Stil; Klasse bongit-schiefer am <html>).
+ * Kühle Grautöne, Blau als einzige Akzentfarbe, keine Leiterbahnen.  Nur Farben und Schrift-
+ * auszeichnung; Aufbau, Abstände und alle Korrekturen kommen aus den übrigen Dateien und gelten
+ * für beide Stile.  Statusfarben (Grün, Orange, Rot) bleiben Status vorbehalten. */
+
+html.bongit.bongit-schiefer {
+    --gray-100: #eef0f3;
+    --gray-120: rgb(230 233 237 / 0.2);
+    --gray-150: #e6e9ed;
+    --gray-200: #d8dce2;
+    --gray-300: #c0c6ce;
+    --gray-400: #8b95a1;
+    --gray-500: #6c7783;
+    --gray-600: #46515d;
+    --gray-700: #333b45;
+    --gray-800: #262d35;
+    --gray-895: rgb(18 21 25 / 0.95);
+    --gray-900: #14171b;
+    --black: #0e1013;
+    --bongit-kopf-muster: none;
+    --bongit-seiten-muster: none;
+    --bongit-menue-text: #eef0f3;
+    --bongit-schleier: 10 12 15;
+}
+
+/* ---- dunkel ---------------------------------------------------------------------- */
+html.bongit.bongit-schiefer.bongit-dunkel {
+    --bongit-grund: #121519;
+    --bongit-flaeche: #21272e;
+    --bongit-erhoben: #2b323b;
+    --bongit-feld: #171b20;
+    --bongit-linie: #363e48;
+    --bongit-linie-stark: #4a5563;
+    --bongit-text: #e6e9ed;
+    --bongit-text-leise: #a9b3be;
+    --bongit-text-schwach: #7f8a96;
+    --bongit-akzent: #4f8fce;
+    --bongit-akzent-hell: #86b7e8;
+    --bongit-link: #9cc5ef;
+    --bongit-knopf: #2f6299;
+    --bongit-knopf-hover: #3a74b2;
+    --bongit-knopf-text: #ffffff;
+    --bongit-knopf-rand: #3d6ea3;
+    --bongit-strich: #6ea8e0;
+    --bongit-rot: #e5484d;
+    --bongit-rot-text: #ff8084;
+    --bongit-gruen: #58c783;
+    --bongit-orange: #f0a830;
+    --bongit-hover: rgb(230 233 237 / 0.06);
+    --bongit-zebra: rgb(230 233 237 / 0.025);
+    --bongit-kachel-rand: rgb(150 176 205 / 0.26);
+    --bongit-kachel-grund: linear-gradient(180deg, #303842 0, #262d35 150px, #21272e);
+    --bongit-kachel-schatten: inset 0 1px 0 rgb(255 255 255 / 0.17), 0 2px 4px rgb(0 0 0 / 0.55),
+        0 12px 32px -4px rgb(0 0 0 / 0.75);
+    --bongit-fokus: #86b7e8;
+    --bongit-auswahl: rgb(79 143 206 / 0.40);
+    --bongit-loch: #262d35;
+    --bongit-loch-schatten: inset 0 1px 4px rgb(0 0 0 / 0.40), 0 0 0 1px rgb(255 255 255 / 0.05);
+    --bongit-ram-system: #86b7e8;
+    --bongit-ram-frei: #d8dce2;
+    --bongit-spur-innen: rgb(230 233 237 / 0.16);
+    --bongit-kopf-grund: #1b1f25;
+    --bongit-kopf-text: #e6e9ed;
+    --bongit-kopf-text-leise: #a9b3be;
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-schiefer-dunkel.png?v=2027.01.02.1057");
+    --bongit-menue: #37424f;
+
+    --bongit-hsl-grund: 214 16% 8%;
+    --bongit-hsl-flaeche: 212 16% 15%;
+    --bongit-hsl-erhoben: 214 16% 20%;
+    --bongit-hsl-text: 214 16% 92%;
+    --bongit-hsl-leise: 211 14% 70%;
+    --bongit-hsl-linie: 213 14% 25%;
+    --bongit-hsl-akzent: 210 56% 56%;
+    --bongit-hsl-rot: 358 75% 59%;
+}
+
+/* ---- hell ------------------------------------------------------------------------ */
+html.bongit.bongit-schiefer.bongit-hell {
+    --bongit-grund: #e6e9ed;
+    --bongit-flaeche: #ffffff;
+    --bongit-erhoben: #f1f3f5;
+    --bongit-feld: #ffffff;
+    --bongit-linie: #dadfe5;
+    --bongit-linie-stark: #a8b1bc;
+    --bongit-text: #1f262e;
+    --bongit-text-leise: #55606c;
+    --bongit-text-schwach: #7d8792;
+    --bongit-akzent: #2b5f94;
+    --bongit-akzent-hell: #2c69a1;
+    --bongit-link: #285f96;
+    --bongit-knopf: #2b5f94;
+    --bongit-knopf-hover: #224d79;
+    --bongit-knopf-text: #ffffff;
+    --bongit-knopf-rand: #2b5f94;
+    --bongit-strich: #5d9ddb;
+    --bongit-rot: #d0262b;
+    --bongit-rot-text: #b3191e;
+    --bongit-gruen: #19733f;
+    --bongit-orange: #8f5405;
+    --bongit-hover: rgb(31 38 46 / 0.05);
+    --bongit-zebra: rgb(31 38 46 / 0.025);
+    --bongit-schatten: 0 1px 2px rgb(31 38 46 / 0.10);
+    --bongit-kachel-rand: #cdd3db;
+    --bongit-kachel-grund: linear-gradient(180deg, #ffffff 0, #fbfcfd);
+    --bongit-kachel-schatten: inset 0 1px 0 #ffffff, 0 1px 2px rgb(31 38 46 / 0.14),
+        0 4px 10px rgb(31 38 46 / 0.08), 0 14px 30px -6px rgb(31 38 46 / 0.20);
+    --bongit-schatten-gross: 0 12px 32px rgb(31 38 46 / 0.20);
+    --bongit-fokus: #2f6ea8;
+    --bongit-auswahl: rgb(47 110 168 / 0.22);
+    --bongit-loch: #ffffff;
+    --bongit-loch-schatten: inset 0 1px 4px rgb(31 38 46 / 0.12), 0 0 0 1px rgb(31 38 46 / 0.05);
+    --bongit-ram-system: #2f6ea8;
+    --bongit-ram-frei: #d8dce2;
+    --bongit-spur-innen: rgb(31 38 46 / 0.16);
+    --bongit-kopf-grund: #ffffff;
+    --bongit-kopf-text: #1f262e;
+    --bongit-kopf-text-leise: #55606c;
+    --bongit-kopf-logo: url("/plugins/bongit-theme/images/zeichen-schiefer-hell.png?v=2027.01.02.1057");
+    --bongit-menue: #262d36;
+
+    --bongit-hsl-grund: 214 16% 92%;
+    --bongit-hsl-flaeche: 0 0% 100%;
+    --bongit-hsl-erhoben: 210 17% 95%;
+    --bongit-hsl-text: 212 19% 15%;
+    --bongit-hsl-leise: 211 12% 38%;
+    --bongit-hsl-linie: 213 17% 88%;
+    --bongit-hsl-akzent: 210 55% 37%;
+    --bongit-hsl-rot: 358 69% 48%;
+}
+
+/* ---- Schrift: normale Schreibweise statt Großbuchstaben und Sperrsatz -------------- */
+html.bongit.bongit-schiefer #menu .nav-item a {
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+html.bongit.bongit-schiefer :is(table.unraid, table.tablesorter, table.dashboard) :is(thead, tr.header) :is(td, th),
+html.bongit.bongit-schiefer div.title {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+html.bongit.bongit-schiefer :is(input[type="button"], input[type="reset"], input[type="submit"], button, a.button):where(:not(.unapi *)):where(:not(.tabs button)) {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+/* Dunkel hebt sich die Menüleiste heller von Kopf und Seite ab (hell ist sie dunkler als beide) */
+html.bongit.bongit-schiefer.bongit-dunkel #menu {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 6px rgb(0 0 0 / 0.45);
+}
+/* Auslastungsbalken im Menü: neutrale Spur, der Verlauf gehört zum Ginkgo-Stil */
+html.bongit.bongit-schiefer #menu .usage-bar {
+    background: rgb(0 0 0 / 0.28);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+html.bongit.bongit-schiefer .switch-button-label {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+/* Ausgeschaltete Schalter heben sich sonst kaum von der dunklen Kachel ab */
+html.bongit.bongit-schiefer.bongit-dunkel .switch-button-background:not(.checked) {
+    background: #3a434e !important;
+    border-color: #5a6675 !important;
+}
+html.bongit.bongit-schiefer.bongit-dunkel .switch-button-background:not(.checked) .switch-button-button {
+    background: #a9b3be !important;
+    border-color: #a9b3be !important;
+}
+/* Boot-Parameter: Abschnittstitel und Marken */
+html.bongit.bongit-schiefer .section-header,
+html.bongit.bongit-schiefer .section-badge {
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
 ]]></INLINE>
-<SHA256>dbd3f4c7d7b7e42c24dca01fd6c78ebc6adbb123e07207b9b4dcb25d66ac2795</SHA256>
+<SHA256>e669246807c7620370295671c0dcb100dce73bd2a214c7bb0accf7f7249398e0</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/login.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2026.12.07.0945: Login-Seite (c) 2026 bongIT – Markus Bong, MIT-Lizenz.
+/* Ginkgo by bongIT 2027.01.02.1057: Login-Seite (c) 2026 bongIT – Markus Bong, MIT-Lizenz.
  *
  * Steht am Ende von default-cases.css, das Unraid auf jeder Seite lädt – deshalb gilt alles
  * nur für Elemente der Login-Seite (#login).  Hell oder dunkel nach der Systemeinstellung des
@@ -2110,11 +2347,59 @@ section#login .error {
     color: var(--bl-rot) !important;
 }
 ]]></INLINE>
-<SHA256>f0835ae08d3646dd2e344f51c2ad92a13b6dc9d2a81a57dd9898b9796a74da86</SHA256>
+<SHA256>48406e76c4441a8d242c4f7817ec100f65a172c3f195e8b73dbd9bee3dd9e8ba</SHA256>
+</FILE>
+<FILE Name="&emhttp;/styles/login-schiefer.css">
+<INLINE><![CDATA[
+/* Ginkgo by bongIT 2027.01.02.1057: Login-Seite im Stil Schiefer.  Hängt einbinden.sh hinter login.css an,
+ * wenn der Stil gewählt ist; überschreibt nur Farben und Bildmarke. */
+body:has(> section#login) {
+    --bl-grund: #e6e9ed;
+    --bl-karte: #ffffff;
+    --bl-text: #1f262e;
+    --bl-leise: #55606c;
+    --bl-linie: #cdd3db;
+    --bl-feld: #ffffff;
+    --bl-feldrand: #a8b1bc;
+    --bl-knopf: #2b5f94;
+    --bl-knopf-hover: #224d79;
+    --bl-fokus: rgb(47 110 168 / 0.25);
+    --bl-kopf: #262d36;
+    --bl-rot: #b3191e;
+}
+@media (prefers-color-scheme: dark) {
+    body:has(> section#login) {
+        --bl-grund: #121519;
+        --bl-karte: #21272e;
+        --bl-text: #e6e9ed;
+        --bl-leise: #a9b3be;
+        --bl-linie: #363e48;
+        --bl-feld: #171b20;
+        --bl-feldrand: #4a5563;
+        --bl-knopf: #2f6299;
+        --bl-knopf-hover: #3a74b2;
+        --bl-fokus: rgb(79 143 206 / 0.45);
+        --bl-kopf: #1b1f25;
+        --bl-rot: #ff8084;
+    }
+}
+section#login .wordmark {
+    background-image: url("data:image/png;base64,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");
+}
+section#login .button,
+section#login button {
+    color: #ffffff !important;
+}
+section#login :is(.button, button, a) {
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
+}
+]]></INLINE>
+<SHA256>8323e4a8eff1254c10a71eb5d25a93f672fb39e1f5ca58024db18c0e096848b3</SHA256>
 </FILE>
 <FILE Name="&emhttp;/styles/protokoll.css">
 <INLINE><![CDATA[
-/* Ginkgo by bongIT 2026.12.07.0945: Protokollfenster (logging.htm) (c) 2026 bongIT – Markus Bong, MIT.
+/* Ginkgo by bongIT 2027.01.02.1057: Protokollfenster (logging.htm) (c) 2026 bongIT – Markus Bong, MIT.
  * Fassung über die Klasse am <html> (setzt der Block in logging.htm, siehe einbinden.sh). */
 html.bongit {
     --bp-grund: #fbf8f2;
@@ -2152,8 +2437,25 @@ html.bongit.bongit-dunkel span.warn { color: #f0a830; background-color: rgb(240 
 html.bongit.bongit-dunkel span.system { color: #9ed3df; background-color: rgb(61 138 156 / 0.18); }
 html.bongit.bongit-dunkel span.array { color: #5cd68a; background-color: rgb(92 214 138 / 0.14); }
 html.bongit.bongit-dunkel span.login { color: #ffb38a; background-color: rgb(255 120 60 / 0.14); }
+
+/* ---- Stil Schiefer ---------------------------------------------------------------- */
+html.bongit.bongit-schiefer {
+    --bp-grund: #ffffff;
+    --bp-text: #1f262e;
+    --bp-linie: #dadfe5;
+    --bp-knopf: #2b5f94;
+    --bp-knopf-hover: #224d79;
+}
+html.bongit.bongit-schiefer.bongit-dunkel {
+    --bp-grund: #171b20;
+    --bp-text: #e6e9ed;
+    --bp-linie: #363e48;
+    --bp-knopf: #2f6299;
+    --bp-knopf-hover: #3a74b2;
+}
+html.bongit.bongit-schiefer.bongit-dunkel span.system { color: #9cc5ef; background-color: rgb(79 143 206 / 0.18); }
 ]]></INLINE>
-<SHA256>f840a0f5853a2b9f855ea10e83e0412d3cd7a784baf2082802a7d514a2a0e4ef</SHA256>
+<SHA256>b42fb61d47f618e5ecd6d01cfc94ec84ec9479f0fa6fe9b07c5cc0010158c422</SHA256>
 </FILE>
 <FILE Name="&emhttp;/BongitTheme.page">
 <INLINE><![CDATA[
@@ -2166,7 +2468,7 @@ Tag="paint-brush"
 /* Ginkgo (by bongIT): Einstellungsseite.
  *
  * Gespeichert wird über Unraids update.php nach /boot/config/plugins/bongit-theme/bongit-theme.cfg
- * (aktiv, kopf); danach bindet scripts/einbinden.sh Login-Seite und Protokollfenster neu ein.
+ * (aktiv, stil, kopf); danach bindet scripts/einbinden.sh Login-Seite und Protokollfenster neu ein.
  * Eigene Banner gehen über include/banner.php nach /boot/config/plugins/dynamix/.
  */
 require_once '/usr/local/emhttp/plugins/bongit-theme/include/zustand.php';
@@ -2174,12 +2476,13 @@ $bongit = bongit_zustand($display);
 $einst = $bongit['einst'];
 $bongit_version = trim(@file_get_contents('/usr/local/emhttp/plugins/bongit-theme/VERSION') ?: '');
 $unraid_version = parse_ini_file('/etc/unraid-version')['version'] ?? '';
-$schema = ['black' => 'Schwarz', 'white' => 'Weiß', 'azure' => 'Azur', 'gray' => 'Grau'][$display['theme'] ?? ''] ?? ($display['theme'] ?? '');
+$schema = ['black' => bongit_t('Schwarz', 'Black'), 'white' => bongit_t('Weiß', 'White'),
+  'azure' => bongit_t('Azur', 'Azure'), 'gray' => bongit_t('Grau', 'Gray')][$display['theme'] ?? ''] ?? ($display['theme'] ?? '');
 function bongit_banner_stand(string $m): string {
   $f = "/boot/config/plugins/dynamix/bongit-banner-$m.png";
   if (!is_file($f)) return '';
   $g = @getimagesize($f);
-  return date('d.m.Y H:i', filemtime($f)).($g ? " · {$g[0]} × {$g[1]}" : '');
+  return date(bongit_t('d.m.Y H:i', 'Y-m-d H:i'), filemtime($f)).($g ? " · {$g[0]} × {$g[1]}" : '');
 }
 function bongit_banner_bild(string $m): string {
   $f = "/boot/config/plugins/dynamix/bongit-banner-$m.png";
@@ -2191,9 +2494,9 @@ function bongit_banner_bild(string $m): string {
 <div class="bongit-status <?=$bongit['aktiv'] ? 'an' : 'aus'?>">
   <i class="fa <?=$bongit['aktiv'] ? 'fa-check-circle' : 'fa-pause-circle'?>"></i>
   <div>
-    <strong><?=$bongit['aktiv'] ? 'Das Theme ist aktiv.' : 'Das Theme ist aus.'?></strong>
+    <strong><?=$bongit['aktiv'] ? bongit_t('Das Theme ist aktiv.', 'The theme is active.') : bongit_t('Das Theme ist aus.', 'The theme is off.')?></strong>
     <?php if (!$bongit['aktiv']): ?><span><?=htmlspecialchars($bongit['grund'])?></span><?php endif; ?>
-    <span>Ginkgo <?=htmlspecialchars($bongit_version)?> · Unraid <?=htmlspecialchars($unraid_version)?> · Farbschema <?=htmlspecialchars($schema)?></span>
+    <span>Ginkgo <?=htmlspecialchars($bongit_version)?> · Unraid <?=htmlspecialchars($unraid_version)?> · <?=bongit_t('Farbschema', 'Colour theme')?> <?=htmlspecialchars($schema)?></span>
   </div>
 </div>
 
@@ -2203,23 +2506,35 @@ function bongit_banner_bild(string $m): string {
 
 Theme:
 : <select name="aktiv">
-  <?=mk_option($einst['aktiv'], 'ja', 'Eingeschaltet')?>
-  <?=mk_option($einst['aktiv'], 'nein', 'Ausgeschaltet')?>
+  <?=mk_option($einst['aktiv'], 'ja', bongit_t('Eingeschaltet', 'On'))?>
+  <?=mk_option($einst['aktiv'], 'nein', bongit_t('Ausgeschaltet', 'Off'))?>
   </select>
 
 <blockquote class="inline_help">
-Ausgeschaltet zeigt die Weboberfläche wieder Unraids eigenes Farbschema; das Plugin bleibt installiert.
+<?=bongit_t('Ausgeschaltet zeigt die Weboberfläche wieder Unraids eigenes Farbschema; das Plugin bleibt installiert.', 'When off, the webGUI shows Unraid’s own colour theme again; the plugin stays installed.')?>
+
 </blockquote>
 
-Kopfzeile:
-: <select name="kopf">
-  <?=mk_option($einst['kopf'], 'muster', 'Platinen-Muster')?>
-  <?=mk_option($einst['kopf'], 'banner', 'Eigenes Banner')?>
+<?=bongit_t('Stil', 'Style')?>:
+: <select name="stil">
+  <?=mk_option($einst['stil'], 'ginkgo', bongit_t('Ginkgo – Petrol und Papier', 'Ginkgo – petrol and paper'))?>
+  <?=mk_option($einst['stil'], 'schiefer', bongit_t('Schiefer – Grau und Blau', 'Slate – grey and blue'))?>
   </select>
 
 <blockquote class="inline_help">
-Platinen-Muster oder ein eigenes Banner, etwa mit dem eigenen Logo in der Mitte (unten hochladen, je eins für hell und dunkel; fehlt eins, gilt das andere für beide).
-Ohne eigene Banner wird das Banner aus Einstellungen → Anzeige verwendet.
+<?=bongit_t('Gilt für den ganzen Server, auch für Login-Seite und Protokollfenster. Jeder Stil hat eine helle und eine dunkle Fassung; welche davon, wählt jeder Browser selbst.', 'Applies to the whole server, including the login page and log windows. Each style has a light and a dark version; each browser chooses which one to use.')?>
+
+</blockquote>
+
+<?=bongit_t('Kopfzeile', 'Header')?>:
+: <select name="kopf">
+  <?=mk_option($einst['kopf'], 'muster', bongit_t('Standard des Stils', 'Default of the style'))?>
+  <?=mk_option($einst['kopf'], 'banner', bongit_t('Eigenes Banner', 'Own banner'))?>
+  </select>
+
+<blockquote class="inline_help">
+<?=bongit_t('Standard des Stils (Ginkgo: Platinen-Muster, Schiefer: einfarbig) oder ein eigenes Banner, etwa mit dem eigenen Logo in der Mitte (unten hochladen, je eins für hell und dunkel; fehlt eins, gilt das andere für beide). Ohne eigene Banner wird das Banner aus Einstellungen → Anzeige verwendet.', 'Default of the style (Ginkgo: circuit-board pattern, Slate: plain) or your own banner, for example with your logo in the centre (upload below, one each for light and dark; if one is missing, the other is used for both). Without own banners, the banner from Settings → Display Settings is used.')?>
+
 </blockquote>
 
 &nbsp;
@@ -2230,39 +2545,34 @@ Ohne eigene Banner wird das Banner aus Einstellungen → Anzeige verwendet.
 
 </form>
 
-<div class="title"><span class="left"><i class="fa fa-picture-o title"></i>Eigene Banner</span></div>
+<div class="title"><span class="left"><i class="fa fa-picture-o title"></i><?=bongit_t('Eigene Banner', 'Own banners')?></span></div>
 
-<p class="bongit-hinweis">PNG, möglichst 3840 Pixel breit (bei 1920 Pixel Fensterbreite wird das Bild halb so hoch angezeigt, 60 bis 240 Pixel).
-Links und rechts füllt die Farbe am Bildrand, wenn das Fenster breiter ist als das Bild.</p>
+<p class="bongit-hinweis"><?=bongit_t('PNG, möglichst 3840 Pixel breit (bei 1920 Pixel Fensterbreite wird das Bild halb so hoch angezeigt, 60 bis 240 Pixel). Links und rechts füllt die Farbe am Bildrand, wenn das Fenster breiter ist als das Bild.', 'PNG, ideally 3840 pixels wide (in a 1920 pixel wide window the image is shown at half its height, 60 to 240 pixels). If the window is wider than the image, the colour at the image edge fills the left and right.')?></p>
 
 <div class="bongit-banner-wahl">
-<?php foreach (['hell' => 'Hell', 'dunkel' => 'Dunkel'] as $m => $name): $bild = bongit_banner_bild($m); ?>
+<?php foreach (['hell' => bongit_t('Hell', 'Light'), 'dunkel' => bongit_t('Dunkel', 'Dark')] as $m => $name): $bild = bongit_banner_bild($m); ?>
   <div class="bongit-banner-karte" data-modus="<?=$m?>">
-    <div class="bongit-banner-kopf"><strong><?=$name?></strong><span class="bongit-banner-stand"><?=bongit_banner_stand($m) ?: 'kein Banner'?></span></div>
-    <div class="bongit-banner-vorschau bongit-<?=$m?>-vorschau"><?php if ($bild): ?><img src="<?=$bild?>" alt="Banner <?=$name?>"><?php else: ?><span>kein Banner</span><?php endif; ?></div>
+    <div class="bongit-banner-kopf"><strong><?=$name?></strong><span class="bongit-banner-stand"><?=bongit_banner_stand($m) ?: bongit_t('kein Banner', 'no banner')?></span></div>
+    <div class="bongit-banner-vorschau bongit-<?=$m?>-vorschau"><?php if ($bild): ?><img src="<?=$bild?>" alt="Banner <?=$name?>"><?php else: ?><span><?=bongit_t('kein Banner', 'no banner')?></span><?php endif; ?></div>
     <div class="bongit-banner-knoepfe">
       <input type="file" accept="image/png" hidden onchange="bongitBanner(this, 'speichern')">
-      <input type="button" value="Hochladen …" onclick="this.parentNode.querySelector('input[type=file]').click()">
-      <input type="button" value="Löschen" onclick="bongitBanner(this, 'loeschen')"<?=$bild ? '' : ' disabled'?>>
+      <input type="button" value="<?=bongit_t('Hochladen …', 'Upload …')?>" onclick="this.parentNode.querySelector('input[type=file]').click()">
+      <input type="button" value="<?=bongit_t('Löschen', 'Delete')?>" onclick="bongitBanner(this, 'loeschen')"<?=$bild ? '' : ' disabled'?>>
     </div>
     <div class="bongit-banner-meldung" role="status"></div>
   </div>
 <?php endforeach; ?>
 </div>
 
-<div class="title"><span class="left"><i class="fa fa-adjust title"></i>Hell, Dunkel, Automatisch</span></div>
+<div class="title"><span class="left"><i class="fa fa-adjust title"></i><?=bongit_t('Hell, Dunkel, Automatisch', 'Light, dark, automatic')?></span></div>
 
-<p class="bongit-hinweis">Jeder Browser wählt selbst: Knopf <i class="fa fa-adjust"></i> oben rechts in der Symbolleiste, reihum Hell → Dunkel → Automatisch (folgt der Systemeinstellung des Geräts).
-Ohne eigene Wahl gilt das Farbschema des Servers unter Einstellungen → Anzeige: Schwarz = dunkel, Weiß = hell.
-Die Login-Seite folgt der Systemeinstellung des Geräts, Protokollfenster dem Fenster, aus dem sie geöffnet werden.</p>
+<p class="bongit-hinweis"><?=bongit_t('Jeder Browser wählt selbst: Knopf <i class="fa fa-adjust"></i> oben rechts in der Symbolleiste, reihum Hell → Dunkel → Automatisch (folgt der Systemeinstellung des Geräts). Ohne eigene Wahl gilt das Farbschema des Servers unter Einstellungen → Anzeige: Schwarz = dunkel, Weiß = hell. Die Login-Seite folgt der Systemeinstellung des Geräts, Protokollfenster dem Fenster, aus dem sie geöffnet werden.', 'Each browser chooses for itself: the button <i class="fa fa-adjust"></i> at the top right of the toolbar cycles through Light → Dark → Automatic (follows the device setting). Without a choice, the server’s colour theme under Settings → Display Settings applies: Black = dark, White = light. The login page follows the device setting, log windows follow the window they are opened from.')?></p>
 
-<div class="title"><span class="left"><i class="fa fa-life-ring title"></i>Notschalter</span></div>
+<div class="title"><span class="left"><i class="fa fa-life-ring title"></i><?=bongit_t('Notschalter', 'Emergency switch')?></span></div>
 
-<p class="bongit-hinweis">Ein Aufruf ohne Theme: <code>?bongit=aus</code> an die Adresse hängen, z. B. <code>/Dashboard?bongit=aus</code>.<br>
-Dauerhaft aus, auch beim Booten: eine Datei <code>DISABLED</code> in <code>/boot/config/plugins/bongit-theme/</code> anlegen (geht auch am PC mit dem Stick).
-Im abgesicherten Modus (Safe Mode) lädt Unraid gar keine Plugins.</p>
+<p class="bongit-hinweis"><?=bongit_t('Ein Aufruf ohne Theme: <code>?bongit=aus</code> an die Adresse hängen, z. B. <code>/Dashboard?bongit=aus</code>.<br>Dauerhaft aus, auch beim Booten: eine Datei <code>DISABLED</code> in <code>/boot/config/plugins/bongit-theme/</code> anlegen (geht auch am PC mit dem Stick). Im abgesicherten Modus (Safe Mode) lädt Unraid gar keine Plugins.', 'One page view without the theme: add <code>?bongit=off</code> to the address, for example <code>/Dashboard?bongit=off</code>.<br>Off permanently, also after a reboot: create a file named <code>DISABLED</code> in <code>/boot/config/plugins/bongit-theme/</code> (this also works with the flash drive in a PC). In Safe Mode, Unraid does not load any plugins.')?></p>
 
-<p class="bongit-fuss">Ginkgo by bongIT · Herausgeber Markus Bong · MIT-Lizenz</p>
+<p class="bongit-fuss">Ginkgo by bongIT · <?=bongit_t('Herausgeber Markus Bong · MIT-Lizenz', 'published by Markus Bong · MIT License')?></p>
 
 </div>
 
@@ -2283,6 +2593,8 @@ Im abgesicherten Modus (Safe Mode) lädt Unraid gar keine Plugins.</p>
 .bongit-banner-vorschau { height: 70px; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .bongit-hell-vorschau { background: #ebe3d1; color: #5b7178; }
 .bongit-dunkel-vorschau { background: #0f2a31; color: #b8c4c6; }
+.bongit-schiefer .bongit-hell-vorschau { background: #ffffff; color: #55606c; }
+.bongit-schiefer .bongit-dunkel-vorschau { background: #1b1f25; color: #a9b3be; }
 .bongit-banner-vorschau img { max-width: 100%; max-height: 100%; }
 .bongit-banner-knoepfe { margin-top: 8px; }
 .bongit-banner-meldung { min-height: 1.6em; color: var(--alt-text-color); }
@@ -2291,6 +2603,17 @@ Im abgesicherten Modus (Safe Mode) lädt Unraid gar keine Plugins.</p>
 </style>
 
 <script>
+var BONGIT_TEXT = <?=json_encode([
+  'geloescht'   => bongit_t('Gelöscht.', 'Deleted.'),
+  'gespeichert' => bongit_t('Gespeichert. Die Seite wird neu geladen …', 'Saved. Reloading the page …'),
+  'fehler'      => bongit_t('Fehler beim Speichern', 'Saving failed'),
+  'loescht'     => bongit_t('wird gelöscht …', 'deleting …'),
+  'png'         => bongit_t('Bitte eine PNG-Datei wählen.', 'Please choose a PNG file.'),
+  'gross'       => bongit_t('Das Bild ist größer als 5 MB.', 'The image is larger than 5 MB.'),
+  'laedt'       => bongit_t('wird hochgeladen …', 'uploading …'),
+  'lesen'       => bongit_t('Die Datei konnte nicht gelesen werden.', 'The file could not be read.'),
+], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)?>;
+
 function bongitNachSpeichern() {
   // update.php läuft im progressFrame; danach die Seite neu laden, damit der neue Zustand gilt
   $('#progressFrame').one('load', function () { setTimeout(function () { location.reload(); }, 300); });
@@ -2307,33 +2630,33 @@ function bongitBanner(feld, aktion) {
     daten.csrf_token = csrf_token;
     $.post('/plugins/bongit-theme/include/banner.php', daten)
       .done(function (a) {
-        zeigen(aktion === 'loeschen' ? 'Gelöscht.' : 'Gespeichert. Die Seite wird neu geladen …');
+        zeigen(aktion === 'loeschen' ? BONGIT_TEXT.geloescht : BONGIT_TEXT.gespeichert);
         setTimeout(function () { location.reload(); }, 900);
       })
       .fail(function (x) {
         var a = x.responseJSON || {};
-        zeigen(a.fehler || a.error || 'Fehler beim Speichern (' + x.status + ').', true);
+        zeigen(a.fehler || a.error || BONGIT_TEXT.fehler + ' (' + x.status + ').', true);
       });
   }
   if (aktion === 'loeschen') {
-    zeigen('wird gelöscht …');
+    zeigen(BONGIT_TEXT.loescht);
     senden({});
     return;
   }
   var datei = feld.files && feld.files[0];
   feld.value = '';
   if (!datei) return;
-  if (datei.type !== 'image/png') { zeigen('Bitte eine PNG-Datei wählen.', true); return; }
-  if (datei.size > 5 * 1024 * 1024) { zeigen('Das Bild ist größer als 5 MB.', true); return; }
-  zeigen('wird hochgeladen …');
+  if (datei.type !== 'image/png') { zeigen(BONGIT_TEXT.png, true); return; }
+  if (datei.size > 5 * 1024 * 1024) { zeigen(BONGIT_TEXT.gross, true); return; }
+  zeigen(BONGIT_TEXT.laedt);
   var leser = new FileReader();
   leser.onload = function () { senden({ bild: leser.result }); };
-  leser.onerror = function () { zeigen('Die Datei konnte nicht gelesen werden.', true); };
+  leser.onerror = function () { zeigen(BONGIT_TEXT.lesen, true); };
   leser.readAsDataURL(datei);
 }
 </script>
 ]]></INLINE>
-<SHA256>a0b414aa7056172d8bcc0adb4e0f814491e110a92f18ac24bad90ae799f44652</SHA256>
+<SHA256>bce8800454d7ca7d96b5d97d93679dfc6c0c7b155373aaeb73ab0763a580cb1a</SHA256>
 </FILE>
 <FILE Name="&emhttp;/BongitThemeHeader.page">
 <INLINE><![CDATA[
@@ -2423,8 +2746,8 @@ html.bongit:root {
       a.href = '/';
       a.removeAttribute('target');
       a.removeAttribute('rel');
-      a.title = 'Startseite';
-      a.setAttribute('aria-label', 'Startseite');
+      a.title = '<?=bongit_t('Startseite', 'Start page')?>';
+      a.setAttribute('aria-label', '<?=bongit_t('Startseite', 'Start page')?>');
     }
   }
   umbiegen();
@@ -2569,12 +2892,12 @@ html.bongit:root {
 </script>
 <?php endif; ?>
 ]]></INLINE>
-<SHA256>17346a6ee62d56af87b01715d44be472d805f33e63dfe6645b798f216e2f3439</SHA256>
+<SHA256>aa4eb4f3f575ce7d4e8b0d5115bf5b2debf81b1051967a213a341475eb15dc3c</SHA256>
 </FILE>
 <FILE Name="&emhttp;/BongitThemeModus.page">
 <INLINE><![CDATA[
 Menu="Buttons:2"
-Title="Darstellung"
+Title="Appearance"
 Icon="fa-adjust"
 ---
 <?php
@@ -2590,6 +2913,9 @@ Icon="fa-adjust"
  * Wahl im Browser: localStorage "bongit-modus" = hell | dunkel | auto.  Ohne eigene Wahl gilt
  * die Server-Einstellung (Schwarz = dunkel, Weiß = hell); "auto" folgt der Systemeinstellung
  * des Geräts, auch wenn sie sich ändert.  Der Knopf in der Symbolleiste schaltet reihum.
+ *
+ * Der Stil (Ginkgo oder Schiefer) gilt für den ganzen Server: Einstellungsseite, Klasse
+ * bongit-ginkgo bzw. bongit-schiefer am <html>.
  */
 require_once '/usr/local/emhttp/plugins/bongit-theme/include/zustand.php';
 $bongit = bongit_zustand($display);
@@ -2602,7 +2928,7 @@ if ($bongit['aktiv']):
   var SCHLUESSEL = 'bongit-modus';
   var html = document.documentElement;
   var system = window.matchMedia('(prefers-color-scheme: dark)');
-  var NAMEN = { hell: 'Hell', dunkel: 'Dunkel', auto: 'Automatisch' };
+  var NAMEN = { hell: '<?=bongit_t('Hell', 'Light')?>', dunkel: '<?=bongit_t('Dunkel', 'Dark')?>', auto: '<?=bongit_t('Automatisch', 'Automatic')?>' };
   var SYMBOL = { hell: 'fa-sun-o', dunkel: 'fa-moon-o', auto: 'fa-adjust' };
 
   function wahl() {
@@ -2630,7 +2956,7 @@ if ($bongit['aktiv']):
   }
   function anwenden() {
     var f = fassung();
-    html.classList.add('bongit');
+    html.classList.add('bongit', 'bongit-<?=$bongit['einst']['stil']?>');
     html.classList.toggle('bongit-hell', f === 'hell');
     html.classList.toggle('bongit-dunkel', f === 'dunkel');
     // Unraid hat ein paar Regeln für .Theme--black / .Theme--white
@@ -2643,7 +2969,7 @@ if ($bongit['aktiv']):
     var a = document.querySelector('.nav-item.BongitThemeModus a');
     if (!a) return;
     var w = wahl(), n = naechste(w);
-    a.title = 'Darstellung: ' + NAMEN[w] + ' – klicken für ' + NAMEN[n];
+    a.title = '<?=bongit_t('Darstellung', 'Appearance')?>: ' + NAMEN[w] + ' – <?=bongit_t('klicken für', 'click for')?> ' + NAMEN[n];
     var span = a.querySelector('span');
     if (span) span.textContent = NAMEN[w];
     var b = a.querySelector('b');
@@ -2689,7 +3015,7 @@ if ($bongit['aktiv']):
 <style>.nav-item.BongitThemeModus { display: none; }</style>
 <?php endif; ?>
 ]]></INLINE>
-<SHA256>88e632200482345f100dae6b7fc8d909b24dc4ec41dc1d53dfd7a2251156d8ec</SHA256>
+<SHA256>6598dfe71863dd628c434ef2698c1afc9dc41e8e2975d38019571ff5b11c9132</SHA256>
 </FILE>
 <FILE Name="&emhttp;/include/banner.php">
 <INLINE><![CDATA[
@@ -2699,6 +3025,7 @@ if ($bongit['aktiv']):
  * POST  modus = hell | dunkel,  aktion = speichern | loeschen,  bild = PNG als base64
  * Unraid prüft vorher das csrf_token (local_prepend.php).  Antwort: JSON.
  */
+require_once '/usr/local/emhttp/plugins/bongit-theme/include/zustand.php';
 header('Content-Type: application/json; charset=utf-8');
 
 function antwort(int $code, array $daten): void {
@@ -2709,29 +3036,29 @@ function antwort(int $code, array $daten): void {
 
 $modus = $_POST['modus'] ?? '';
 $aktion = $_POST['aktion'] ?? '';
-if (!in_array($modus, ['hell', 'dunkel'], true)) antwort(400, ['fehler' => 'Unbekannte Fassung.']);
+if (!in_array($modus, ['hell', 'dunkel'], true)) antwort(400, ['fehler' => bongit_t('Unbekannte Fassung.', 'Unknown variant.')]);
 $ziel = "/boot/config/plugins/dynamix/bongit-banner-$modus.png";
 
 if ($aktion === 'loeschen') {
   @unlink($ziel);
   antwort(200, ['ok' => true, 'stand' => '']);
 }
-if ($aktion !== 'speichern') antwort(400, ['fehler' => 'Unbekannte Aktion.']);
+if ($aktion !== 'speichern') antwort(400, ['fehler' => bongit_t('Unbekannte Aktion.', 'Unknown action.')]);
 
 $bild = base64_decode(preg_replace('/^data:image\/png;base64,/', '', $_POST['bild'] ?? ''), true);
-if ($bild === false || strlen($bild) < 100) antwort(400, ['fehler' => 'Keine Bilddaten empfangen.']);
-if (strlen($bild) > 5 * 1024 * 1024) antwort(400, ['fehler' => 'Das Bild ist größer als 5 MB.']);
-if (substr($bild, 0, 8) !== "\x89PNG\r\n\x1a\n") antwort(400, ['fehler' => 'Nur PNG-Dateien sind möglich.']);
+if ($bild === false || strlen($bild) < 100) antwort(400, ['fehler' => bongit_t('Keine Bilddaten empfangen.', 'No image data received.')]);
+if (strlen($bild) > 5 * 1024 * 1024) antwort(400, ['fehler' => bongit_t('Das Bild ist größer als 5 MB.', 'The image is larger than 5 MB.')]);
+if (substr($bild, 0, 8) !== "\x89PNG\r\n\x1a\n") antwort(400, ['fehler' => bongit_t('Nur PNG-Dateien sind möglich.', 'Only PNG files are possible.')]);
 $masse = @getimagesizefromstring($bild);
-if (!$masse || $masse[0] < 400 || $masse[1] < 40) antwort(400, ['fehler' => 'Das Bild ist zu klein (mindestens 400 × 40 Pixel).']);
+if (!$masse || $masse[0] < 400 || $masse[1] < 40) antwort(400, ['fehler' => bongit_t('Das Bild ist zu klein (mindestens 400 × 40 Pixel).', 'The image is too small (at least 400 × 40 pixels).')]);
 
 if (@file_put_contents("$ziel.neu", $bild) !== strlen($bild) || !@rename("$ziel.neu", $ziel)) {
   @unlink("$ziel.neu");
-  antwort(500, ['fehler' => 'Das Bild konnte nicht auf dem Stick gespeichert werden.']);
+  antwort(500, ['fehler' => bongit_t('Das Bild konnte nicht auf dem Stick gespeichert werden.', 'The image could not be saved to the flash drive.')]);
 }
-antwort(200, ['ok' => true, 'stand' => date('d.m.Y H:i', filemtime($ziel)), 'masse' => "{$masse[0]} × {$masse[1]}"]);
+antwort(200, ['ok' => true, 'stand' => date(bongit_t('d.m.Y H:i', 'Y-m-d H:i'), filemtime($ziel)), 'masse' => "{$masse[0]} × {$masse[1]}"]);
 ]]></INLINE>
-<SHA256>88d9d6c6b3b7951ee8d791aecd32c3eeca78d5b13cc875e2c09fb02ba3dc84c6</SHA256>
+<SHA256>791a2951fc4b3ebf218fccf46fd8ebbeeebc3b2f6a904bb71c0a0a17a55aa6a6</SHA256>
 </FILE>
 <FILE Name="&emhttp;/include/zustand.php">
 <INLINE><![CDATA[
@@ -2744,15 +3071,35 @@ antwort(200, ['ok' => true, 'stand' => date('d.m.Y H:i', filemtime($ziel)), 'mas
  *   - es auf der Einstellungsseite eingeschaltet ist (bongit-theme.cfg: aktiv="ja"),
  *   - Unraid mit Farbschema Schwarz oder Weiß läuft (Menü oben; Azur/Grau haben eine
  *     Seitenleiste und einen anderen Seitenaufbau),
- *   - die Adresse nicht ?bongit=aus enthält (ein Aufruf ohne Theme, z. B. zum Vergleichen).
+ *   - die Adresse nicht ?bongit=aus oder ?bongit=off enthält (ein Aufruf ohne Theme, z. B. zum
+ *     Vergleichen).
  */
 const BONGIT_CFG = '/boot/config/plugins/bongit-theme';
+
+// Texte für Nutzer: deutsch bei deutscher Oberfläche, sonst englisch.  $locale setzt Unraid
+// (Translations.php), leer = Englisch; ohne (z. B. banner.php) gilt die gespeicherte Sprache.
+function bongit_de(): bool {
+  static $de = null;
+  if ($de === null) {
+    $l = $GLOBALS['locale'] ?? $_SESSION['locale'] ?? null;
+    if ($l === null) {
+      $cfg = @parse_ini_file('/boot/config/plugins/dynamix/dynamix.cfg', true) ?: [];
+      $l = $cfg['display']['locale'] ?? '';
+    }
+    $de = strncmp((string)$l, 'de', 2) === 0;
+  }
+  return $de;
+}
+function bongit_t(string $de, string $en): string {
+  return bongit_de() ? $de : $en;
+}
 
 function bongit_einstellungen(): array {
   static $einst = null;
   if ($einst === null) {
     $einst = @parse_ini_file(BONGIT_CFG.'/bongit-theme.cfg') ?: [];
-    $einst += ['aktiv' => 'ja', 'kopf' => 'muster'];
+    $einst += ['aktiv' => 'ja', 'kopf' => 'muster', 'stil' => 'ginkgo'];
+    if (!in_array($einst['stil'], ['ginkgo', 'schiefer'], true)) $einst['stil'] = 'ginkgo';
     // ältere Werte der Kopfzeile: banner-hell / banner-dunkel waren dasselbe wie banner
     if (in_array($einst['kopf'], ['banner-hell', 'banner-dunkel'])) $einst['kopf'] = 'banner';
   }
@@ -2764,13 +3111,16 @@ function bongit_zustand(array $display): array {
   $theme = $display['theme'] ?? '';
   $grund = '';
   if (file_exists(BONGIT_CFG.'/DISABLED')) {
-    $grund = 'Notschalter: Die Datei DISABLED liegt in /boot/config/plugins/bongit-theme/.';
+    $grund = bongit_t('Notschalter: Die Datei DISABLED liegt in /boot/config/plugins/bongit-theme/.',
+      'Emergency switch: the file DISABLED exists in /boot/config/plugins/bongit-theme/.');
   } elseif ($einst['aktiv'] !== 'ja') {
-    $grund = 'Auf dieser Seite ausgeschaltet.';
+    $grund = bongit_t('Auf dieser Seite ausgeschaltet.', 'Switched off on this page.');
   } elseif (!in_array($theme, ['black', 'white'])) {
-    $grund = 'Das Farbschema unter Einstellungen → Anzeige ist nicht Schwarz oder Weiß.';
-  } elseif (($_GET['bongit'] ?? '') === 'aus') {
-    $grund = 'Für diesen Aufruf ausgeschaltet (?bongit=aus in der Adresse).';
+    $grund = bongit_t('Das Farbschema unter Einstellungen → Anzeige ist nicht Schwarz oder Weiß.',
+      'The colour theme under Settings → Display Settings is not Black or White.');
+  } elseif (in_array($_GET['bongit'] ?? '', ['aus', 'off'], true)) {
+    $grund = bongit_t('Für diesen Aufruf ausgeschaltet (?bongit=aus in der Adresse).',
+      'Switched off for this page view (?bongit=off in the address).');
   }
   return [
     'aktiv'  => $grund === '',
@@ -2785,7 +3135,7 @@ function bongit_url(string $pfad): string {
   return $pfad.'?v='.@filemtime('/usr/local/emhttp'.$pfad);
 }
 ]]></INLINE>
-<SHA256>79456a97dbb482339183cbcb1393bea790f5bcf294178db052716b34acb7688d</SHA256>
+<SHA256>a3bb61d3153795bc0a91db0e875eb7e286d5cbb5b3195be5bd59af204d1d4faf</SHA256>
 </FILE>
 <FILE Name="&emhttp;/scripts/einbinden.sh" Mode="0755">
 <INLINE><![CDATA[
@@ -2827,10 +3177,14 @@ server_modus() {
   [ "$t" = white ] && echo hell || echo dunkel
 }
 
+# gewählter Stil (Einstellungsseite): ginkgo oder schiefer
+stil() { grep -qs '^stil="schiefer"' "$CFG/bongit-theme.cfg" && echo schiefer || echo ginkgo; }
+
 binden() {
   # Login: Stylesheet anhängen (gilt nur für Elemente der Login-Seite, siehe login.css)
   { echo '/* BONGIT-THEME-START */'
     cat "$PLG/styles/login.css"
+    [ "$(stil)" = schiefer ] && cat "$PLG/styles/login-schiefer.css"
     echo '/* BONGIT-THEME-END */'; } >> "$LOGIN"
 
   # Protokollfenster: Stylesheet und Fassung (wie das Fenster, aus dem es geöffnet wurde)
@@ -2853,7 +3207,7 @@ binden() {
       if (w === 'hell' || w === 'dunkel') f = w;
     } catch (e) {}
   }
-  document.documentElement.className += ' bongit bongit-' + f;
+  document.documentElement.className += ' bongit bongit-$(stil) bongit-' + f;
 })();
 </script>
 <!-- BONGIT-THEME-END -->
@@ -2886,23 +3240,23 @@ else
 fi
 exit 0
 ]]></INLINE>
-<SHA256>37bb13ef7029f230076b0e30ab4ccaead8049ec60e006d3616f7f863e595ffc4</SHA256>
+<SHA256>01b59b771bd46ab8a7c2eebe722f14f74d21dd72767e8a39984061a0a618da8c</SHA256>
 </FILE>
 <FILE Name="&emhttp;/README.md">
 <INLINE><![CDATA[
 **Ginkgo** · by bongIT
 
-Unraid im bongIT-Hausstil: Petrol und Papier, hell, dunkel oder automatisch – je Browser.
+A calm light and dark theme for the webGUI – light, dark or automatic, chosen per browser.  Two styles: Ginkgo (petrol and paper) and Slate (grey and blue).
 
-Einstellungen unter „Ginkgo“.  Hell/Dunkel/Automatisch: Knopf oben rechts in der Symbolleiste.  Herausgeber Markus Bong, MIT-Lizenz.
+Settings: Settings → Ginkgo.  Light/dark/automatic: button at the top right of the toolbar.  Published by Markus Bong, MIT License.
 ]]></INLINE>
-<SHA256>95c91917295402ec73506d660f175c55e9b88f000375c9dd4eb4d2645518b364</SHA256>
+<SHA256>d3a8a41b508fed6d1bd0f76292c2d095e87cd9fa0ae4c27d85bdaee22b39d6c7</SHA256>
 </FILE>
 <FILE Name="&emhttp;/VERSION">
 <INLINE><![CDATA[
-2026.12.07.0945
+2027.01.02.1057
 ]]></INLINE>
-<SHA256>f7f17067c8398182928561167999c55d4b44b350965e0f2f09b290297fb3471e</SHA256>
+<SHA256>eff6045a86cd70c27bb4fe481c39aa01ea1022479d40814b5c9f8f8c6d9ed782</SHA256>
 </FILE>
 <FILE Name="&emhttp;/images/bildmarke.png" Type="base64">
 <INLINE>iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAA0qUlEQVR42u19eXxcZdX/Oee5k5kkkyZNG2buvWkjULaySoFSNlnE
@@ -3345,6 +3699,171 @@ JkwBShO3e87wewC/9VU6P0wgvoUMQ0EHv0fT3k7pojTgiYBO9R4K2W97f2PBewBv6SqNgBTyy30SA6Bx
 V+z5Agj93e1zM5ubJfyeBe94hsf5fN6BaBUUY8dPmVLxng/G29ppNDgQ6SUyXJnuo1HvNBf+hwZ4iJIRvULGKNt0EeBWvKemva2+
 QqWfiIkCL+/JlX+fjbpOVV/WxLzjO/b/Ad6Qx5EXg1HIAAAAAElFTkSuQmCC</INLINE>
 <SHA256>73f7fe3d19589180767a2c4ec35445f4237e8189aabdaff42965797b876c9c48</SHA256>
+</FILE>
+<FILE Name="&emhttp;/images/zeichen-schiefer-dunkel.png" Type="base64">
+<INLINE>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</INLINE>
+<SHA256>dd19bae22d92c16e77d19e23f5b9882154e8c832b99b61a904a088259813518c</SHA256>
+</FILE>
+<FILE Name="&emhttp;/images/zeichen-schiefer-hell.png" Type="base64">
+<INLINE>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
++/9PF6l9kWKiSgAAAABJRU5ErkJggg==</INLINE>
+<SHA256>e63489f01e175bf58eb2a0b1382318758df3fa0187c53bc3d8bcf94019a2202b</SHA256>
 </FILE>
 <FILE Name="&emhttp;/images/bongit-theme.png" Type="base64">
 <INLINE>iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAojElEQVR42u2dd5xV5Z3/389zzrm9TGOGGRg6A1IEpNmlxBZFTVRW
@@ -3852,11 +4371,14 @@ HrJ/Jjahaz6rM/y+ajdz2bAJXfMqLAgYpkk8lbYDwW6LtgldkzMdKo0L87j8nFNp16Qeqm00Y9sY1HRP
 bash /usr/local/emhttp/plugins/bongit-theme/scripts/einbinden.sh >/dev/null
 echo ""
 echo "----------------------------------------------------------------"
-echo " Ginkgo by bongIT 2026.12.07.0945 ist installiert."
+DE=; grep -qs '^locale="de' /boot/config/plugins/dynamix/dynamix.cfg && DE=1
+[ "$DE" ] && echo " Ginkgo by bongIT 2027.01.02.1057 ist installiert." || echo " Ginkgo by bongIT 2027.01.02.1057 is installed."
 if [ -f /boot/config/plugins/bongit-theme/DISABLED ]; then
-  echo " Notschalter: /boot/config/plugins/bongit-theme/DISABLED liegt vor, das Theme bleibt aus."
+  [ "$DE" ] && echo " Notschalter: /boot/config/plugins/bongit-theme/DISABLED liegt vor, das Theme bleibt aus." \
+    || echo " Emergency switch: /boot/config/plugins/bongit-theme/DISABLED exists, the theme stays off."
 else
-  echo " Einstellungen: Einstellungen -> Ginkgo.  Seite neu laden."
+  [ "$DE" ] && echo " Einstellungen: Einstellungen -> Ginkgo.  Seite neu laden." \
+    || echo " Settings: Settings -> Ginkgo.  Please reload the page."
 fi
 echo "----------------------------------------------------------------"
 echo ""
@@ -3870,8 +4392,13 @@ exit 0
 bash /usr/local/emhttp/plugins/bongit-theme/scripts/einbinden.sh aus >/dev/null 2>&1
 rm -rf /usr/local/emhttp/plugins/bongit-theme /boot/config/plugins/bongit-theme
 echo ""
-echo " Ginkgo ist entfernt; die Weboberfläche ist im Originalzustand."
-echo " Eigene Banner bleiben in /boot/config/plugins/dynamix/ (bongit-banner-*.png)."
+if grep -qs '^locale="de' /boot/config/plugins/dynamix/dynamix.cfg; then
+  echo " Ginkgo ist entfernt; die Weboberfläche ist im Originalzustand."
+  echo " Eigene Banner bleiben in /boot/config/plugins/dynamix/ (bongit-banner-*.png)."
+else
+  echo " Ginkgo has been removed; the webGUI is back to its original state."
+  echo " Your own banners stay in /boot/config/plugins/dynamix/ (bongit-banner-*.png)."
+fi
 echo ""
 exit 0
 ]]></INLINE>

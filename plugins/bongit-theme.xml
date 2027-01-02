@@ -4,8 +4,9 @@
   <Overview>by bongIT – a calm light and dark theme for the Unraid webGUI in the bongIT house style (petrol, paper, red). CSS only, no services or binaries: it adds its own stylesheet to the webGUI and leaves Unraid's theme files untouched (the login page and the log window get a small marked block that is removed on uninstall).
 
 - Light, dark or automatic (follows the device) – each browser chooses with the button in the toolbar; without a choice Unraid's colour scheme applies (White = light, Black = dark).
-- Header with a circuit-board pattern or your own banner images (light and dark), Ginkgo mark instead of the Unraid wordmark, leading to your start page, tidy dashboard tiles, dialogs, tables and plugin pages.
-- Settings page (Settings → Ginkgo) in German.
+- Two styles to choose from in the settings: Ginkgo (petrol and paper, circuit-board pattern) and Slate (neutral grey and blue, plain).
+- Header in the chosen style or with your own banner images (light and dark), Ginkgo mark instead of the Unraid wordmark, leading to your start page, tidy dashboard tiles, dialogs, tables and plugin pages.
+- Settings page (Settings → Ginkgo) in English and German.
 
 Requires Unraid 7.4.1 or newer.</Overview>
   <PluginURL>https://raw.githubusercontent.com/bongIT-OSS/Unraid-Plugins/main/bongit-theme.plg</PluginURL>
