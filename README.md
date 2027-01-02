@@ -13,7 +13,7 @@ Unraid plugins by Markus Bong, listed in Community Applications.
 
 ## Ginkgo
 
-Two styles, each light and dark; choose the style in the settings.
+Two basic styles and three football fan styles (Fohlen, Knappen, Adler), each light and dark; choose the style in the settings. The fan styles use original artwork only and are unofficial, not affiliated with or endorsed by any club.
 
 ### Style Ginkgo
 
